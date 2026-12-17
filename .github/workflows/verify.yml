@@ -1,0 +1,76 @@
+name: Verify BDA400 submission
+on:
+  push:
+    paths:
+      - 'submission_source.zip'
+      - '.github/workflows/verify.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      R_KEEP_PKG_SOURCE: yes
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack authored submission sources
+        run: python -m zipfile -e submission_source.zip .
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::quantmod
+            any::TTR
+            any::dplyr
+            any::shiny
+            any::ggplot2
+            any::rmarkdown
+            any::knitr
+          cache-version: 1
+      - name: Execute R tests, knit documentation and fetch historical data
+        run: Rscript ci/verify_all.R 2>&1 | tee ci_outputs/R_console.log
+      - name: Start Shiny and an isolated local RStudio instance
+        run: |
+          Rscript -e 'shiny::runApp("Assignment_6", host="127.0.0.1", port=3838, launch.browser=FALSE)' > ci_outputs/shiny_server.log 2>&1 &
+          chmod a+w "$GITHUB_WORKSPACE"
+          docker run -d --name bda400-rstudio -e DISABLE_AUTH=true -p 127.0.0.1:8787:8787 -v "$GITHUB_WORKSPACE:/home/rstudio/BDA400" rocker/rstudio:latest
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium --with-deps
+      - name: Exercise Shiny controls and capture real application screens
+        run: python ci/browser_checks.py
+      - name: Preserve Docker and environment details
+        if: always()
+        run: |
+          docker inspect bda400-rstudio > ci_outputs/rstudio_container.json 2>/dev/null || true
+          docker logs bda400-rstudio > ci_outputs/rstudio_server.log 2>&1 || true
+          date -u > ci_outputs/execution_time_utc.txt
+      - name: Commit sources and executed evidence
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Assignment_* data ci ci_outputs setup_packages.R BDA400.Rproj README.md VALIDATION.md Appendix_AI_Prompts.md Verification_worksheet.csv .gitignore
+          git commit -m 'Add assignments and verified R execution evidence' || true
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BDA400-executed-evidence
+          path: |
+            ci_outputs/
+            Assignment_1/script_documentation.html
+            Assignment_2/runtime_outputs/
+            Assignment_3/runtime_outputs/
+            Assignment_4/runtime_outputs/
+            Assignment_5/runtime_outputs/
+            data/historical_ohlcv.csv
+            data/HISTORICAL_PROVENANCE.txt
+          retention-days: 30
