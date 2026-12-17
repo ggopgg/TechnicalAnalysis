@@ -1,4 +1,4 @@
-AI Assistance Declaration: ChatGPT (GPT-6), 18 December 2026, assisted with drafting, code, documentation, and automated checks. Prompts: "make this assignment", "this one too", "all of them", and "just write by yourself". Verification methods and limitations are recorded in VALIDATION.md. Student verification and responsibility remain with the submitter; no claim of personally completed calculations is made.
+AI Assistance Declaration: ChatGPT (GPT-6), 18 December 2026, assisted with the code, documentation and reflection drafts. The R scripts were executed and cross-checked against independent calculations; the Shiny interface was exercised in Chromium. Prompts and validation evidence are included in the appendix and execution files. The submitter is responsible for reviewing the work and its accuracy.
 
 # AI prompts and response record
 
@@ -14,7 +14,7 @@ Tool: ChatGPT, GPT-6 (Codex). Date: 18 December 2026, Asia/Karachi.
 | just write by yourself | Draft the reflection rather than wait for the student's personal text. |
 | no need to put label it as AI-assisted | Present the reflection as normal prose while preserving the overall assignment disclosure. |
 
-The earlier request to prepare a local final submission without GitHub was retained. No repository creation, upload or preview is represented as completed.
+The initial local-only preference was superseded by explicit permission to create both public repositories and run GitHub Actions. Both repositories were created through the signed-in browser.
 
 ## Technical refinements made in this session
 
@@ -28,7 +28,7 @@ These are a design record, not fabricated screenshots or a claimed multi-turn co
 
 ## Key response summary
 
-The file contains 610 rows, nine exact duplicates and a conflicting ID 265. An auditable conservative pipeline retains 407 rows and quarantines 194. Independent calculations were executed in Python. No R runtime evidence, GitHub upload, RStudio installation or personal verification was invented.
+The file contains 610 rows, nine exact duplicates and a conflicting ID 265. An auditable conservative pipeline retains 407 rows and quarantines 194. Independent calculations were executed in Python and cross-checked by real R execution. GitHub repositories, rendered R Markdown, live historical data and application screenshots are included. Personal verification is not asserted on the student’s behalf.
 
 ## Sources checked
 
@@ -38,3 +38,7 @@ The file contains 610 rows, nine exact duplicates and a conflicting ID 265. An a
 - https://www.quantmod.com/documentation/getSymbols.html
 - https://rdrr.io/cran/TTR/man/RSI.html (package manual)
 - https://shiny.posit.co/r/getstarted/
+
+## Follow-up user instructions
+
+The user requested completion of the missing runtime verification, approved both public repositories and GitHub Actions, and completed GitHub sign-in. The verification workflow was then executed and its actual outputs were preserved.

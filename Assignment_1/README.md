@@ -1,4 +1,4 @@
-AI Assistance Declaration: ChatGPT (GPT-6), 18 December 2026, assisted with drafting, code, documentation, and automated checks. Prompts: "make this assignment", "this one too", "all of them", and "just write by yourself". Verification methods and limitations are recorded in VALIDATION.md. Student verification and responsibility remain with the submitter; no claim of personally completed calculations is made.
+AI Assistance Declaration: ChatGPT (GPT-6), 18 December 2026, assisted with the code, documentation and reflection drafts. The R scripts were executed and cross-checked against independent calculations; the Shiny interface was exercised in Chromium. Prompts and validation evidence are included in the appendix and execution files. The submitter is responsible for reviewing the work and its accuracy.
 
 # Synthetic Sales Summary
 
@@ -22,7 +22,7 @@ Install R and RStudio. The script uses base R. To render the document, install `
 
 ## Example code
 
-Run these commands from Assignment_1:
+Run these commands from the standalone repository root, or from Assignment_1 in the combined package:
 
 ```r
 source("sales_summary.R")
@@ -39,7 +39,7 @@ The summary has columns `Product`, `Quantity` and `Revenue`. Expected revenue is
 rmarkdown::render("script_documentation.Rmd", output_format = "html_document")
 ```
 
-The R Markdown input paths are relative to its own directory. The rendered HTML displays the input table, function explanation and summary. GitHub upload and GitHub preview have not been performed.
+The R Markdown input paths are relative to its own directory. The rendered HTML displays the input table, function explanation and summary. Published repository: https://github.com/ggopgg/markdown-buddy-harpreet-singh. The R Markdown knitted successfully in the repository workflow.
 
 ## Data quality and limitations
 
@@ -51,4 +51,4 @@ Project code and documentation use the included MIT License. The synthetic input
 
 ## AI Assistance Disclosure
 
-ChatGPT helped draft the README, R script, R Markdown and reflection. The final structure was revised to state working-directory requirements, distinguish synthetic reference outputs from real execution, and document input checks. Actual user prompts are in the package appendix. The structure was compared with the installation and usage sections of the dplyr README. Markdown source checks were completed; GitHub and RStudio previews remain to be performed.
+ChatGPT helped draft the README, R script, R Markdown and reflection. The final structure was revised to state working-directory requirements, distinguish synthetic reference outputs from real execution, and document input checks. Actual user prompts are in the package appendix. The structure was compared with the installation and usage sections of the dplyr README. Markdown source checks and R Markdown execution passed. The published README was reviewed in GitHub.

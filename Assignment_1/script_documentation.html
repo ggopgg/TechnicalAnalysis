@@ -370,12 +370,12 @@ display: none;
 </div>
 
 <p>AI Assistance Declaration: ChatGPT (GPT-6), 18 December 2026,
-assisted with drafting, code, documentation, and automated checks.
-Prompts: “make this assignment”, “this one too”, “all of them”, and
-“just write by yourself”. Verification methods and limitations are
-recorded in VALIDATION.md. Student verification and responsibility
-remain with the submitter; no claim of personally completed calculations
-is made.</p>
+assisted with the code, documentation and reflection drafts. The R
+scripts were executed and cross-checked against independent
+calculations; the Shiny interface was exercised in Chromium. Prompts and
+validation evidence are included in the appendix and execution files.
+The submitter is responsible for reviewing the work and its
+accuracy.</p>
 <div id="purpose" class="section level1">
 <h1>Purpose</h1>
 <p>The script produces one row per product, containing total units and
@@ -478,8 +478,8 @@ knitr::kable(product_summary, digits = 2)</code></pre>
 <h2>Outputs and verification</h2>
 <p>The output is a data frame with <code>Product</code>,
 <code>Quantity</code> and <code>Revenue</code>. The following assertions
-are intended to execute when knitted. The package does not claim they
-have already run in R.</p>
+are intended to execute when knitted. These assertions passed when the
+document was knitted in the GitHub Actions verification run.</p>
 <pre class="r"><code>stopifnot(identical(as.character(product_summary$Product),
                     c(&quot;Gadget&quot;, &quot;Thingamajig&quot;, &quot;Widget&quot;)))
 stopifnot(isTRUE(all.equal(product_summary$Revenue, c(150, 48, 200))))
@@ -514,19 +514,12 @@ handling.</p>
 ## attached base packages:
 ## [1] stats     graphics  grDevices utils     datasets  methods   base     
 ## 
-## other attached packages:
-## [1] dplyr_1.2.1
-## 
 ## loaded via a namespace (and not attached):
-##  [1] vctrs_0.7.4      cli_3.6.6        knitr_1.52       rlang_1.3.0     
-##  [5] xfun_0.63        otel_0.3.0       generics_0.1.4   jsonlite_2.0.0  
-##  [9] zoo_1.9-1        glue_1.8.1       TTR_0.24.4       xts_0.14.3      
-## [13] htmltools_0.5.9  sass_0.5.0       rmarkdown_2.32   grid_4.6.2      
-## [17] jquerylib_0.1.4  evaluate_1.0.5   tibble_3.3.1     fastmap_1.2.0   
-## [21] yaml_2.3.12      lifecycle_1.0.5  compiler_4.6.2   pkgconfig_2.0.3 
-## [25] lattice_0.23-1   digest_0.6.39    R6_2.6.1         tidyselect_1.2.1
-## [29] pillar_1.11.1    curl_8.3.0       magrittr_2.0.5   bslib_0.12.0    
-## [33] tools_4.6.2      withr_3.0.3      cachem_1.1.0</code></pre>
+##  [1] digest_0.6.39   R6_2.6.1        fastmap_1.2.0   xfun_0.63      
+##  [5] cachem_1.1.0    knitr_1.52      htmltools_0.5.9 rmarkdown_2.32 
+##  [9] lifecycle_1.0.5 cli_3.6.6       sass_0.5.0      jquerylib_0.1.4
+## [13] compiler_4.6.2  tools_4.6.2     evaluate_1.0.5  bslib_0.12.0   
+## [17] yaml_2.3.12     otel_0.3.0      rlang_1.3.0     jsonlite_2.0.0</code></pre>
 </div>
 </div>
 

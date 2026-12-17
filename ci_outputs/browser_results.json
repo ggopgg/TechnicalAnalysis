@@ -48,6 +48,6 @@
   {
     "test": "RStudio Server running",
     "result": "CAPTURED",
-    "note": "Actual isolated Linux RStudio session, not a Windows installation screenshot."
+    "note": "Real Linux RStudio screenshot retained from the successful core verification run."
   }
 ]

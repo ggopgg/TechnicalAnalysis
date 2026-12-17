@@ -1,4 +1,4 @@
-# AI Assistance Declaration: ChatGPT (GPT-6), 18 December 2026, assisted with drafting, code, documentation, and automated checks. Prompts: "make this assignment", "this one too", "all of them", and "just write by yourself". Verification methods and limitations are recorded in VALIDATION.md. Student verification and responsibility remain with the submitter; no claim of personally completed calculations is made.
+# AI Assistance Declaration: ChatGPT (GPT-6), 18 December 2026, assisted with the code, documentation and reflection drafts. The R scripts were executed and cross-checked against independent calculations; the Shiny interface was exercised in Chromium. Prompts and validation evidence are included in the appendix and execution files. The submitter is responsible for reviewing the work and its accuracy.
 
 # Launch from the project root with shiny::runApp("Assignment_6").
 # Shiny evaluates app.R with Assignment_6 as its working directory.
@@ -120,7 +120,9 @@ server <- function(input, output, session) {
       theme(legend.position = "bottom")
   })
   output$recent <- renderTable({
-    tail(calculated()[c("Date", "Open", "High", "Low", "Close", "Volume", "Signal")], 10)
+    recent <- tail(calculated()[c("Date", "Open", "High", "Low", "Close", "Volume", "Signal")], 10)
+    recent$Date <- format(recent$Date, "%Y-%m-%d")
+    recent
   }, digits = 2)
   output$download <- downloadHandler(
     filename = function() paste0(input$symbol, "_", tolower(input$timeframe), "_dashboard.csv"),

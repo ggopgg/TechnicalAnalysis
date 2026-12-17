@@ -1,39 +1,42 @@
-AI Assistance Declaration: ChatGPT (GPT-6), 18 December 2026, assisted with drafting, code, documentation, and automated checks. Prompts: "make this assignment", "this one too", "all of them", and "just write by yourself". Verification methods and limitations are recorded in VALIDATION.md. Student verification and responsibility remain with the submitter; no claim of personally completed calculations is made.
+AI Assistance Declaration: ChatGPT (GPT-6), 18 December 2026, assisted with the code, documentation and reflection drafts. The R scripts were executed and cross-checked against independent calculations; the Shiny interface was exercised in Chromium. Prompts and validation evidence are included in the appendix and execution files. The submitter is responsible for reviewing the work and its accuracy.
 
-# BDA400 assignments
+# BDA400 final submission
 
 Harpreet Singh, Data Science Tools and Techniques, 18 December 2026.
 
-This package contains six assignments in separate folders. It is a local submission package. No GitHub repository or repository URL has been created, following the request to submit without GitHub.
+## Repositories
 
-| Folder | Main files |
+- Assignments 2–6 and complete source: https://github.com/ggopgg/TechnicalAnalysis
+- Assignment 1 documentation project: https://github.com/ggopgg/markdown-buddy-harpreet-singh
+
+## Contents
+
+| Assignment | Submitted materials |
 | --- | --- |
-| Assignment_1 | README.md, script_documentation.Rmd, sales_summary.R, Reflection.md |
-| Assignment_2 | portfolio.txt, stock_utilities.R, run_preliminary.R, report |
-| Assignment_3 | Singh_AI_RFunction_Assignment.R, test_function.R, reflection |
-| Assignment_4 | singh_harpreet_clean_sales_data.R, raw/clean/review CSVs, summaries, reflection |
-| Assignment_5 | Nine separate indicator scripts, load_indicators.R, tests, report |
-| Assignment_6 | app.R, dashboard_helpers.R, cover page, user guide |
+| 1 | README, R Markdown, script, synthetic input, rendered HTML and reflection |
+| 2 | Word/PDF report, portfolio symbols, live-data loader, historical CSVs, statistics, chart and execution log |
+| 3 | Initial/final outlier functions, annotated code, passing R tests and reflection |
+| 4 | Cleaning script, raw/clean/review data, actual before/after R output and reflection |
+| 5 | Nine separate base-R indicators, passing tests, explanation report |
+| 6 | Shiny dashboard, interaction checks, screenshots and cover report |
 
-## Run from the project root
+## Reproduce
 
-Open this folder in RStudio. Keep its folder structure intact.
+Open BDA400.Rproj in RStudio. From this folder:
 
 ```r
 source("setup_packages.R")
+options(bda400.source = "snapshot")
 source("Assignment_2/run_preliminary.R")
 source("Assignment_3/test_function.R")
 source("Assignment_4/singh_harpreet_clean_sales_data.R")
 source("Assignment_5/test_indicators.R")
+rmarkdown::render("Assignment_1/script_documentation.Rmd")
 shiny::runApp("Assignment_6")
 ```
 
-The first command installs missing packages into a local project library. Internet access is needed for package installation and Yahoo downloads. Assignment 5 indicator implementations use base R only. Assignment 6 defaults to clearly labelled synthetic demonstration data so it can be explored without a market-data connection.
+The supplied historical snapshot allows reproduction without another finance download. Choose Yahoo Finance or Stooq explicitly to refresh prices. The synthetic fixture is separate and visibly labelled.
 
-## Submission notes
+## Verification
 
-Read VALIDATION.md before submitting. The reports distinguish completed automated data checks from R/RStudio execution and installation screenshots that could not be obtained in this environment. Do not describe this ZIP as a published GitHub repository. Assignment 4 has its own ZIP using the specified naming convention. CSV data, portfolio.txt, LICENSE and the RStudio project file stay machine-readable; their provenance is documented in the accompanying text files.
-
-## AI assistance disclosure
-
-The declaration above applies throughout the package. AI drafting includes the reflection text at the user's request. It must be reviewed against the student's own experience. The supplied declaration template's claim that all calculations were personally performed has not been asserted without evidence. Appendix_AI_Prompts.md records actual user instructions and the technical design choices used in producing the files.
+The R checks and R Markdown assertions passed in GitHub Actions. Chromium checks exercised chart types, OHLCV time frames, indicator toggles, an invalid-period message and CSV export. ci_outputs contains real logs, package versions, screenshots and the browser result record. The RStudio screenshot comes from a real isolated Linux RStudio Server session. See VALIDATION.md for source and environment details.
