@@ -2,12 +2,12 @@ AI Assistance Declaration: ChatGPT (GPT-6), 18 December 2026, assisted with the 
 
 # BDA400 final submission
 
-Harpreet Singh, Data Science Tools and Techniques, 18 December 2026.
+Mandeep, Data Science Tools and Techniques, 18 December 2026.
 
 ## Repositories
 
 - Assignments 2–6 and complete source: https://github.com/ggopgg/TechnicalAnalysis
-- Assignment 1 documentation project: https://github.com/ggopgg/markdown-buddy-harpreet-singh
+- Assignment 1 documentation project: https://github.com/ggopgg/markdown-buddy-mandeep
 
 ## Contents
 
@@ -29,7 +29,7 @@ source("setup_packages.R")
 options(bda400.source = "snapshot")
 source("Assignment_2/run_preliminary.R")
 source("Assignment_3/test_function.R")
-source("Assignment_4/singh_harpreet_clean_sales_data.R")
+source("Assignment_4/mandeep_clean_sales_data.R")
 source("Assignment_5/test_indicators.R")
 rmarkdown::render("Assignment_1/script_documentation.Rmd")
 shiny::runApp("Assignment_6")

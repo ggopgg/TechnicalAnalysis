@@ -39,7 +39,7 @@ The summary has columns `Product`, `Quantity` and `Revenue`. Expected revenue is
 rmarkdown::render("script_documentation.Rmd", output_format = "html_document")
 ```
 
-The R Markdown input paths are relative to its own directory. The rendered HTML displays the input table, function explanation and summary. Published repository: https://github.com/ggopgg/markdown-buddy-harpreet-singh. The R Markdown knitted successfully in the repository workflow.
+The R Markdown input paths are relative to its own directory. The rendered HTML displays the input table, function explanation and summary. Published repository: https://github.com/ggopgg/markdown-buddy-mandeep. The R Markdown knitted successfully in the repository workflow.
 
 ## Data quality and limitations
 

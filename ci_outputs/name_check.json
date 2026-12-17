@@ -1,0 +1,12 @@
+{
+  "student_name": "Mandeep",
+  "previous_name_matches": 0,
+  "checked_files": 103,
+  "includes": [
+    "filenames",
+    "text",
+    "Word XML and metadata",
+    "PDF text and metadata",
+    "nested ZIPs"
+  ]
+}

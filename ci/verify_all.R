@@ -6,7 +6,7 @@ for (file in list.files(".", pattern = "\\.R$", recursive = TRUE, full.names = T
 cat("All R source files parsed successfully.\n")
 source("Assignment_3/test_function.R")
 source("Assignment_5/test_indicators.R")
-source("Assignment_4/singh_harpreet_clean_sales_data.R")
+source("Assignment_4/mandeep_clean_sales_data.R")
 clean <- read.csv("Assignment_4/runtime_outputs/sales_data_clean.csv")
 reference <- read.csv("Assignment_4/independent_check_outputs/sales_data_clean.csv")
 stopifnot(nrow(clean) == 407L, abs(sum(clean$Revenue) - 1106809.13) < 1e-7)

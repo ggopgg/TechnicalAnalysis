@@ -25,7 +25,7 @@ The browser result file records the actual executed checks. Screenshots show the
 
 https://github.com/ggopgg/TechnicalAnalysis
 
-https://github.com/ggopgg/markdown-buddy-harpreet-singh
+https://github.com/ggopgg/markdown-buddy-mandeep
 
 The workflows preserve outputs as downloadable artifacts. The ZIP also contains the relevant evidence, so its use does not depend on artifact retention. Finance snapshots retain their provider and retrieval provenance. Synthetic fixture data are explicitly separated from market data.
 

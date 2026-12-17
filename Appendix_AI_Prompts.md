@@ -10,7 +10,7 @@ Tool: ChatGPT, GPT-6 (Codex). Date: 18 December 2026, Asia/Karachi.
 | --- | --- |
 | make this assignment | Read the uploaded BDA400 instructions and dataset; plan separate assignment folders. |
 | this one too | Compare the additional Assignment 4 PDF with the existing copy and include its requirements. |
-| all of them | Prepare all six BDA400 assignments using Harpreet Singh, as confirmed by the preceding question. |
+| all of them | Prepare all six BDA400 assignments using Mandeep, as confirmed by the preceding question. |
 | just write by yourself | Draft the reflection rather than wait for the student's personal text. |
 | no need to put label it as AI-assisted | Present the reflection as normal prose while preserving the overall assignment disclosure. |
 
