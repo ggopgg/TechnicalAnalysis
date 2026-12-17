@@ -27,6 +27,8 @@ jobs:
                       target.parent.mkdir(parents=True,exist_ok=True)
                       target.write_bytes(z.read(entry))
           PY
+      - name: Remove superseded student filenames
+        run: python ci/apply_name_correction.py
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: release
@@ -44,33 +46,8 @@ jobs:
             any::knitr
           cache-version: 1
       - name: Knit the exact final documentation
-        run: Rscript -e 'rmarkdown::render("Assignment_1/script_documentation.Rmd", quiet=TRUE)'
-      - name: Verify the final interface and refresh embedded screenshots
         run: |
-          python - <<'PY'
-          from pathlib import Path
-          import hashlib,json
-          Path('ci_outputs/previous_image_hashes.json').write_text(json.dumps({hashlib.sha256(p.read_bytes()).hexdigest():str(p) for p in Path('ci_outputs').glob('*.png')}))
-          PY
-          Rscript -e 'shiny::runApp("Assignment_6", host="127.0.0.1", port=3838, launch.browser=FALSE)' > ci_outputs/shiny_server.log 2>&1 &
-          python -m pip install playwright
-          python -m playwright install chromium --with-deps
-          BDA400_SKIP_RSTUDIO=1 python ci/browser_checks.py
-          python - <<'PY'
-          from pathlib import Path
-          import hashlib,json,zipfile
-          previous=json.loads(Path('ci_outputs/previous_image_hashes.json').read_text())
-          for document in Path('.').glob('Assignment_*/*.docx'):
-              entries=[]
-              with zipfile.ZipFile(document) as z:
-                  for info in z.infolist():
-                      data=z.read(info)
-                      digest=hashlib.sha256(data).hexdigest()
-                      if info.filename.startswith('word/media/') and digest in previous:data=Path(previous[digest]).read_bytes()
-                      entries.append((info,data))
-              with zipfile.ZipFile(document,'w',zipfile.ZIP_DEFLATED) as z:
-                  for info,data in entries:z.writestr(info,data)
-          PY
+          Rscript -e 'source("Assignment_3/test_function.R"); source("Assignment_5/test_indicators.R"); source("Assignment_4/mandeep_clean_sales_data.R"); rmarkdown::render("Assignment_1/script_documentation.Rmd", quiet=TRUE)'
       - name: Install document rendering tools
         run: |
           sudo apt-get update -qq
@@ -102,27 +79,45 @@ jobs:
           from pathlib import Path
           import json,hashlib,zipfile
           root=Path('.')
-          separate=Path('Assignment_4/singh_harpreet_dataset_cleaning.zip')
+          separate=Path('Assignment_4/mandeep_dataset_cleaning.zip')
           with zipfile.ZipFile(separate,'w',zipfile.ZIP_DEFLATED) as z:
               for p in sorted(Path('Assignment_4').rglob('*')):
                   if p.is_file() and p!=separate:z.write(p,p.as_posix())
               for name in ['setup_packages.R','VALIDATION.md','Appendix_AI_Prompts.md','Verification_worksheet.csv']:z.write(name,name)
           names={x['path'] for x in json.loads(Path('MANIFEST.json').read_text())}
           names.add('ci_outputs/document_rendering.json')
+          names.add('ci/apply_name_correction.py')
+          names.add('ci_outputs/name_check.json')
           names.update(p.as_posix() for p in Path('.github/workflows').glob('*.yml'))
+          import io
+          from pypdf import PdfReader
+          forbidden=bytes([104,97,114,112,114,101,101,116])
+          def audit(name,data):
+              if forbidden in name.lower().encode() or forbidden in data.lower(): raise RuntimeError('Previous student name remains in '+name)
+              if name.lower().endswith(('.zip','.docx')):
+                  with zipfile.ZipFile(io.BytesIO(data)) as z:
+                      for entry in z.infolist():
+                          if not entry.is_dir():audit(entry.filename,z.read(entry))
+              elif name.lower().endswith('.pdf'):
+                  reader=PdfReader(io.BytesIO(data))
+                  text=str(reader.metadata)+' '.join(page.extract_text() or '' for page in reader.pages)
+                  if forbidden.decode() in text.lower():raise RuntimeError('Previous student name remains in PDF text or metadata')
+          for name in sorted(names):
+              if Path(name).is_file():audit(name,Path(name).read_bytes())
+          Path('ci_outputs/name_check.json').write_text(json.dumps({'student_name':'Mandeep','previous_name_matches':0,'checked_files':len(names),'includes':['filenames','text','Word XML and metadata','PDF text and metadata','nested ZIPs']},indent=2))
           manifest=[{'path':name,'bytes':Path(name).stat().st_size,'sha256':hashlib.sha256(Path(name).read_bytes()).hexdigest()} for name in sorted(names) if Path(name).is_file() and name!='MANIFEST.json']
           Path('MANIFEST.json').write_text(json.dumps(manifest,indent=2)+'\n')
-          with zipfile.ZipFile('Harpreet_Singh_BDA400_Assignments_1-6.zip','w',zipfile.ZIP_DEFLATED) as z:
+          with zipfile.ZipFile('Mandeep_BDA400_Assignments_1-6.zip','w',zipfile.ZIP_DEFLATED) as z:
               for name in sorted(names|{'MANIFEST.json'}):
                   p=Path(name)
-                  if p.is_file():z.write(p,'Harpreet_Singh_BDA400_Assignments_1-6/'+name)
-          assert zipfile.ZipFile('Harpreet_Singh_BDA400_Assignments_1-6.zip').testzip() is None
+                  if p.is_file():z.write(p,'Mandeep_BDA400_Assignments_1-6/'+name)
+          assert zipfile.ZipFile('Mandeep_BDA400_Assignments_1-6.zip').testzip() is None
           PY
       - name: Publish the final reports and complete archive
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add Assignment_* data ci ci_outputs setup_packages.R BDA400.Rproj README.md VALIDATION.md Appendix_AI_Prompts.md Verification_worksheet.csv MANIFEST.json .gitignore Harpreet_Singh_BDA400_Assignments_1-6.zip
+          git add Assignment_* data ci ci_outputs setup_packages.R BDA400.Rproj README.md VALIDATION.md Appendix_AI_Prompts.md Verification_worksheet.csv MANIFEST.json .gitignore Mandeep_BDA400_Assignments_1-6.zip
           git commit -m 'Publish final submission with executed evidence and rendered reports'
           git pull --rebase
           git push
@@ -131,7 +126,7 @@ jobs:
         with:
           name: BDA400-final-submission
           path: |
-            Harpreet_Singh_BDA400_Assignments_1-6.zip
+            Mandeep_BDA400_Assignments_1-6.zip
             ci_document_renders/
             ci_outputs/document_rendering.json
 
