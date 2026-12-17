@@ -1,0 +1,137 @@
+name: Publish final BDA400 package
+on:
+  push:
+    paths: ['final_submission.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Receive the reviewed submission
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+          if Path('final_submission.zip').exists():
+              with zipfile.ZipFile('final_submission.zip') as z:
+                  for entry in z.infolist():
+                      if entry.is_dir(): continue
+                      parts=Path(entry.filename).parts[1:]
+                      if not parts or parts[0]=='.github': continue
+                      target=Path(*parts)
+                      if '..' in target.parts: raise ValueError('Invalid archive path')
+                      target.parent.mkdir(parents=True,exist_ok=True)
+                      target.write_bytes(z.read(entry))
+          PY
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::quantmod
+            any::TTR
+            any::dplyr
+            any::shiny
+            any::ggplot2
+            any::rmarkdown
+            any::knitr
+          cache-version: 1
+      - name: Knit the exact final documentation
+        run: Rscript -e 'rmarkdown::render("Assignment_1/script_documentation.Rmd", quiet=TRUE)'
+      - name: Verify the final interface and refresh embedded screenshots
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          Path('ci_outputs/previous_image_hashes.json').write_text(json.dumps({hashlib.sha256(p.read_bytes()).hexdigest():str(p) for p in Path('ci_outputs').glob('*.png')}))
+          PY
+          Rscript -e 'shiny::runApp("Assignment_6", host="127.0.0.1", port=3838, launch.browser=FALSE)' > ci_outputs/shiny_server.log 2>&1 &
+          python -m pip install playwright
+          python -m playwright install chromium --with-deps
+          BDA400_SKIP_RSTUDIO=1 python ci/browser_checks.py
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json,zipfile
+          previous=json.loads(Path('ci_outputs/previous_image_hashes.json').read_text())
+          for document in Path('.').glob('Assignment_*/*.docx'):
+              entries=[]
+              with zipfile.ZipFile(document) as z:
+                  for info in z.infolist():
+                      data=z.read(info)
+                      digest=hashlib.sha256(data).hexdigest()
+                      if info.filename.startswith('word/media/') and digest in previous:data=Path(previous[digest]).read_bytes()
+                      entries.append((info,data))
+              with zipfile.ZipFile(document,'w',zipfile.ZIP_DEFLATED) as z:
+                  for info,data in entries:z.writestr(info,data)
+          PY
+      - name: Install document rendering tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-writer fonts-liberation
+          python -m pip install pypdf
+      - name: Render the exact Word reports to matching PDFs
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess,shutil,json
+          from pypdf import PdfReader
+          results=[]
+          for source in sorted(Path('.').glob('Assignment_*/*.docx')):
+              destination=Path('ci_document_renders')/source.parent.name
+              destination.mkdir(parents=True,exist_ok=True)
+              subprocess.run(['soffice','-env:UserInstallation=file:///tmp/bda400-final-office','--headless','--convert-to','pdf','--outdir',str(destination),str(source)],check=True,timeout=120)
+              rendered=destination/source.with_suffix('.pdf').name
+              if not rendered.is_file(): raise RuntimeError('Missing rendered PDF: '+str(source))
+              pages=len(PdfReader(rendered).pages)
+              if pages<1: raise RuntimeError('Empty rendered document')
+              shutil.copyfile(rendered,source.with_suffix('.pdf'))
+              results.append({'document':str(source),'renderer':'LibreOffice','pages':pages})
+          Path('ci_outputs/document_rendering.json').write_text(json.dumps(results,indent=2))
+          print(json.dumps(results,indent=2))
+          PY
+      - name: Rebuild archives and hashes from the verified files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,hashlib,zipfile
+          root=Path('.')
+          separate=Path('Assignment_4/singh_harpreet_dataset_cleaning.zip')
+          with zipfile.ZipFile(separate,'w',zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(Path('Assignment_4').rglob('*')):
+                  if p.is_file() and p!=separate:z.write(p,p.as_posix())
+              for name in ['setup_packages.R','VALIDATION.md','Appendix_AI_Prompts.md','Verification_worksheet.csv']:z.write(name,name)
+          names={x['path'] for x in json.loads(Path('MANIFEST.json').read_text())}
+          names.add('ci_outputs/document_rendering.json')
+          names.update(p.as_posix() for p in Path('.github/workflows').glob('*.yml'))
+          manifest=[{'path':name,'bytes':Path(name).stat().st_size,'sha256':hashlib.sha256(Path(name).read_bytes()).hexdigest()} for name in sorted(names) if Path(name).is_file() and name!='MANIFEST.json']
+          Path('MANIFEST.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          with zipfile.ZipFile('Harpreet_Singh_BDA400_Assignments_1-6.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for name in sorted(names|{'MANIFEST.json'}):
+                  p=Path(name)
+                  if p.is_file():z.write(p,'Harpreet_Singh_BDA400_Assignments_1-6/'+name)
+          assert zipfile.ZipFile('Harpreet_Singh_BDA400_Assignments_1-6.zip').testzip() is None
+          PY
+      - name: Publish the final reports and complete archive
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Assignment_* data ci ci_outputs setup_packages.R BDA400.Rproj README.md VALIDATION.md Appendix_AI_Prompts.md Verification_worksheet.csv MANIFEST.json .gitignore Harpreet_Singh_BDA400_Assignments_1-6.zip
+          git commit -m 'Publish final submission with executed evidence and rendered reports'
+          git pull --rebase
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BDA400-final-submission
+          path: |
+            Harpreet_Singh_BDA400_Assignments_1-6.zip
+            ci_document_renders/
+            ci_outputs/document_rendering.json
+
