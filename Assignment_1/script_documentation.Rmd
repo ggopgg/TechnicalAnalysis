@@ -1,0 +1,55 @@
+---
+title: "Documenting a Synthetic Sales Script"
+author: "Harpreet Singh"
+date: "18 December 2026"
+output:
+  html_document:
+    toc: true
+---
+
+AI Assistance Declaration: ChatGPT (GPT-6), 18 December 2026, assisted with drafting, code, documentation, and automated checks. Prompts: "make this assignment", "this one too", "all of them", and "just write by yourself". Verification methods and limitations are recorded in VALIDATION.md. Student verification and responsibility remain with the submitter; no claim of personally completed calculations is made.
+
+
+# Purpose
+
+The script produces one row per product, containing total units and revenue. The inputs are deliberately small and synthetic so each result can be checked independently.
+
+## Inputs
+
+`data/synthetic_sales.csv` has an order identifier, product, quantity, price and fictional customer. Quantity must be positive; price may be zero. Blank labels, missing values and infinite numbers are rejected rather than silently removed.
+
+```{r input, echo=TRUE}
+sales <- read.csv("data/synthetic_sales.csv", stringsAsFactors = FALSE)
+knitr::kable(sales)
+```
+
+## Implementation
+
+`summarise_sales()` checks required columns and types before calculating row revenue. `aggregate()` sums quantity and revenue by product. Sorting the result creates a stable presentation order. Rounding takes place after the totals are calculated.
+
+```{r source-script, echo=TRUE}
+source("sales_summary.R")
+product_summary <- summarise_sales(sales)
+knitr::kable(product_summary, digits = 2)
+```
+
+## Outputs and verification
+
+The output is a data frame with `Product`, `Quantity` and `Revenue`. The following assertions are intended to execute when knitted. The package does not claim they have already run in R.
+
+```{r verify, echo=TRUE}
+stopifnot(identical(as.character(product_summary$Product),
+                    c("Gadget", "Thingamajig", "Widget")))
+stopifnot(isTRUE(all.equal(product_summary$Revenue, c(150, 48, 200))))
+stopifnot(sum(product_summary$Revenue) == 398)
+```
+
+## Interpretation
+
+Widget has the highest revenue in this synthetic example. It would be inappropriate to generalise this result to real sales. A larger project would add currency definitions, transaction dates and explicit return handling.
+
+## Reproducibility
+
+```{r session, echo=FALSE}
+sessionInfo()
+```

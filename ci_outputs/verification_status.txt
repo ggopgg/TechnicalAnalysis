@@ -1,0 +1,1 @@
+PASS: parsing, outlier tests, nine indicator groups, sales cleaning cross-check, synthetic statistics cross-check, R Markdown, real historical data, dashboard aggregation.

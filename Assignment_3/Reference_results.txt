@@ -1,0 +1,10 @@
+AI Assistance Declaration: ChatGPT (GPT-6), 18 December 2026, assisted with drafting, code, documentation, and automated checks. Prompts: "make this assignment", "this one too", "all of them", and "just write by yourself". Verification methods and limitations are recorded in VALIDATION.md. Student verification and responsibility remain with the submitter; no claim of personally completed calculations is made.
+
+Independent Python arithmetic reference, not an R console log.
+Input: 10, 15, 999, 20, 25
+Sorted: 10, 15, 20, 25, 999
+Type-7 Q1 = 15, Q3 = 25, IQR = 10
+Lower fence = 0, upper fence = 40
+Retained: 10, 15, 20, 25
+Outlier: 999, original index 3
+The supplied R test script must be run to establish runtime evidence.

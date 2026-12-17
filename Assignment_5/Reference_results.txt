@@ -1,0 +1,9 @@
+AI Assistance Declaration: ChatGPT (GPT-6), 18 December 2026, assisted with drafting, code, documentation, and automated checks. Prompts: "make this assignment", "this one too", "all of them", and "just write by yourself". Verification methods and limitations are recorded in VALIDATION.md. Student verification and responsibility remain with the submitter; no claim of personally completed calculations is made.
+
+Independent Python numerical reference, not an R execution log.
+Sample: 10,12,15,20,18,22,25,24,21
+SMA(3): 12.3333333333,15.6666666667,17.6666666667,20,21.6666666667,23.6666666667,23.3333333333
+EMA(3), first-observation seed: 10,11,13,16.5,17.25,19.625,22.3125,23.15625,22.078125
+Population SD of 2,4,4,4,5,5,7,9: 2
+Linear sequence 3,5,7,9,11 has slope 2, intercept 1 using indices 1:5.
+Actual R tests and sessionInfo are generated only by running test_indicators.R.

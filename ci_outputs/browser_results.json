@@ -1,0 +1,53 @@
+[
+  {
+    "test": "Daily line chart and historical source",
+    "result": "PASS",
+    "status": "Yahoo Finance via quantmod | AAPL | 250 displayed bars."
+  },
+  {
+    "test": "Area chart",
+    "result": "PASS"
+  },
+  {
+    "test": "Candlestick chart",
+    "result": "PASS"
+  },
+  {
+    "test": "Weekly OHLCV bars",
+    "result": "PASS"
+  },
+  {
+    "test": "Monthly OHLCV bars",
+    "result": "PASS"
+  },
+  {
+    "test": "RSI panel toggle",
+    "result": "PASS"
+  },
+  {
+    "test": "MACD panel toggle",
+    "result": "PASS"
+  },
+  {
+    "test": "MA overlay toggle",
+    "result": "PASS"
+  },
+  {
+    "test": "Invalid MA pair shows validation message",
+    "result": "PASS"
+  },
+  {
+    "test": "Displayed-data CSV download",
+    "result": "PASS"
+  },
+  {
+    "test": "Browser JavaScript errors",
+    "result": "PASS",
+    "errors": []
+  },
+  {
+    "test": "RStudio Server running",
+    "result": "CAPTURED",
+    "note": "Actual isolated Linux RStudio session, not a Windows installation screenshot."
+  }
+]

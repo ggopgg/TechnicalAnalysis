@@ -1,0 +1,3 @@
+Retrieved UTC: 2026-12-17 22:47:51 UTC
+Source: Yahoo Finance via quantmod
+Price basis is supplied by the named provider; synthetic data are a separate fixture.

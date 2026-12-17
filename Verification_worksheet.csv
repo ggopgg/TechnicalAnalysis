@@ -1,0 +1,10 @@
+Check,Primary calculation to enter in Sheets,Independent reference,Student result,Student checked date
+Raw sales data rows,Count OrderID entries,610,,
+Exact duplicate rows,Compare all five original columns,9,,
+Review rows,Count quarantine reasons,194,,
+Retained rows,610 minus 9 minus 194,407,,
+IQR lower fence,Q1 minus 1.5 times IQR,0,,
+IQR upper fence,Q3 plus 1.5 times IQR,40,,
+Synthetic sales revenue,Sum quantity times price,398,,
+Retained sales subset revenue,Sum retained Quantity times Price,1106809.13,,
+Population SD,STDEV.P of 2 4 4 4 5 5 7 9,2,,

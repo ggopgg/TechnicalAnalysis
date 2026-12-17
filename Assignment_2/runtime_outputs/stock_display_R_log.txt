@@ -1,0 +1,138 @@
+
+SYMBOL: AAPL 
+SOURCE: Yahoo Finance via quantmod 
+  Symbol       Date   Open   High    Low  Close   Volume Adjusted
+1   AAPL 2025-01-02 248.93 249.10 241.82 243.85 55740700 241.9093
+2   AAPL 2025-01-03 243.36 244.18 241.89 243.36 40244100 241.4232
+3   AAPL 2025-01-06 244.31 247.33 243.20 245.00 45045600 243.0502
+4   AAPL 2025-01-07 242.98 245.55 241.35 242.21 40856000 240.2824
+5   AAPL 2025-01-08 241.92 243.71 240.05 242.70 37628900 240.7685
+6   AAPL 2025-01-10 240.01 240.16 233.00 236.85 61710900 234.9650
+                  DataSource
+1 Yahoo Finance via quantmod
+2 Yahoo Finance via quantmod
+3 Yahoo Finance via quantmod
+4 Yahoo Finance via quantmod
+5 Yahoo Finance via quantmod
+6 Yahoo Finance via quantmod
+    Symbol       Date   Open   High    Low  Close   Volume Adjusted
+245   AAPL 2025-12-23 270.84 272.50 269.56 272.36 29642000 271.4144
+246   AAPL 2025-12-24 272.34 275.43 272.20 273.81 17910600 272.8594
+247   AAPL 2025-12-26 274.16 275.37 272.86 273.40 21521800 272.4508
+248   AAPL 2025-12-29 272.69 274.36 272.35 273.76 23715200 272.8096
+249   AAPL 2025-12-30 272.81 274.08 272.28 273.08 22139600 272.1319
+250   AAPL 2025-12-31 273.06 273.68 271.75 271.86 27293600 270.9161
+                    DataSource
+245 Yahoo Finance via quantmod
+246 Yahoo Finance via quantmod
+247 Yahoo Finance via quantmod
+248 Yahoo Finance via quantmod
+249 Yahoo Finance via quantmod
+250 Yahoo Finance via quantmod
+$mean
+[1] 232.2405
+
+$mode
+[1] 201.00 237.88 254.43 278.78
+
+$median
+[1] 230.005
+
+$standard_deviation
+[1] 26.46819
+
+$observations
+[1] 250
+
+
+SYMBOL: MSFT 
+SOURCE: Yahoo Finance via quantmod 
+    Symbol       Date   Open   High    Low  Close   Volume Adjusted
+251   MSFT 2025-01-02 425.53 426.07 414.85 418.58 16896500 412.0992
+252   MSFT 2025-01-03 421.08 424.03 419.54 423.35 16662900 416.7955
+253   MSFT 2025-01-06 428.00 434.32 425.48 427.85 20573600 421.2258
+254   MSFT 2025-01-07 429.00 430.65 420.80 422.37 18139100 415.8306
+255   MSFT 2025-01-08 423.46 426.97 421.54 424.56 15054600 417.9867
+256   MSFT 2025-01-10 424.63 424.71 415.02 418.95 20201100 412.4636
+                    DataSource
+251 Yahoo Finance via quantmod
+252 Yahoo Finance via quantmod
+253 Yahoo Finance via quantmod
+254 Yahoo Finance via quantmod
+255 Yahoo Finance via quantmod
+256 Yahoo Finance via quantmod
+    Symbol       Date   Open   High    Low  Close   Volume Adjusted
+495   MSFT 2025-12-23 484.98 487.83 484.74 486.85 14683600 482.8481
+496   MSFT 2025-12-24 485.68 489.16 484.83 488.02  5855900 484.0084
+497   MSFT 2025-12-26 486.71 488.12 485.96 487.71  8842200 483.7010
+498   MSFT 2025-12-29 484.86 488.35 484.18 487.10 10893400 483.0960
+499   MSFT 2025-12-30 485.93 489.68 485.50 487.48 13944500 483.4729
+500   MSFT 2025-12-31 487.84 488.14 483.30 483.62 15601600 479.6446
+                    DataSource
+495 Yahoo Finance via quantmod
+496 Yahoo Finance via quantmod
+497 Yahoo Finance via quantmod
+498 Yahoo Finance via quantmod
+499 Yahoo Finance via quantmod
+500 Yahoo Finance via quantmod
+$mean
+[1] 464.4298
+
+$mode
+numeric(0)
+
+$median
+[1] 479.69
+
+$standard_deviation
+[1] 50.51955
+
+$observations
+[1] 250
+
+
+SYMBOL: GOOGL 
+SOURCE: Yahoo Finance via quantmod 
+    Symbol       Date   Open   High    Low  Close   Volume Adjusted
+501  GOOGL 2025-01-02 190.65 192.00 187.50 189.43 20370800 188.1795
+502  GOOGL 2025-01-03 191.37 193.21 189.98 191.79 18596200 190.5239
+503  GOOGL 2025-01-06 193.98 198.22 193.85 196.87 29563600 195.5704
+504  GOOGL 2025-01-07 197.11 201.00 194.60 195.49 26487200 194.1995
+505  GOOGL 2025-01-08 192.57 196.29 192.38 193.95 24864800 192.6696
+506  GOOGL 2025-01-10 194.30 196.52 190.31 192.04 26665200 190.7722
+                    DataSource
+501 Yahoo Finance via quantmod
+502 Yahoo Finance via quantmod
+503 Yahoo Finance via quantmod
+504 Yahoo Finance via quantmod
+505 Yahoo Finance via quantmod
+506 Yahoo Finance via quantmod
+    Symbol       Date   Open   High    Low  Close   Volume Adjusted
+745  GOOGL 2025-12-23 309.63 314.94 309.32 314.35 25478700 313.4979
+746  GOOGL 2025-12-24 314.77 315.08 311.92 314.09 10097400 313.2386
+747  GOOGL 2025-12-26 314.48 315.09 312.28 313.51 10899000 312.6602
+748  GOOGL 2025-12-29 311.37 314.02 310.62 313.56 19621800 312.7100
+749  GOOGL 2025-12-30 312.50 316.95 312.46 313.85 17380900 312.9992
+750  GOOGL 2025-12-31 312.85 314.58 311.44 313.00 16377700 312.1515
+                    DataSource
+745 Yahoo Finance via quantmod
+746 Yahoo Finance via quantmod
+747 Yahoo Finance via quantmod
+748 Yahoo Finance via quantmod
+749 Yahoo Finance via quantmod
+750 Yahoo Finance via quantmod
+$mean
+[1] 210.8906
+
+$mode
+numeric(0)
+
+$median
+[1] 192.375
+
+$standard_deviation
+[1] 51.3048
+
+$observations
+[1] 250
+

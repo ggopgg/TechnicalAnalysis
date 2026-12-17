@@ -1,0 +1,28 @@
+# AI Assistance Declaration: ChatGPT (GPT-6), 18 December 2026, assisted with drafting, code, documentation, and automated checks. Prompts: "make this assignment", "this one too", "all of them", and "just write by yourself". Verification methods and limitations are recorded in VALIDATION.md. Student verification and responsibility remain with the submitter; no claim of personally completed calculations is made.
+
+source("Assignment_3/Singh_AI_RFunction_Assignment.R")
+dir.create("Assignment_3/runtime_outputs", showWarnings = FALSE)
+sink("Assignment_3/runtime_outputs/R_test_log.txt", split = TRUE)
+x <- c(10, 15, 999, 20, 25)
+result <- remove_outliers(x)
+print(result)
+stopifnot(identical(result$clean, c(10, 15, 20, 25)))
+stopifnot(identical(result$outliers, 999))
+stopifnot(isTRUE(all.equal(unname(result$bounds), c(0, 40))))
+stopifnot(identical(remove_outliers(c(10, NA, 15, 999, 20, 25))$missing_indices, 2L))
+stopifnot(length(remove_outliers(numeric(0))$clean) == 0L)
+stopifnot(length(remove_outliers(c(NA_real_, NA_real_))$clean) == 0L)
+stopifnot(identical(remove_outliers(c(7, 7, 7))$clean, c(7, 7, 7)))
+stopifnot(identical(remove_outliers(7)$clean, 7))
+stopifnot(inherits(try(remove_outliers("abc"), silent = TRUE), "try-error"))
+stopifnot(inherits(try(remove_outliers(c(1, Inf)), silent = TRUE), "try-error"))
+stopifnot(inherits(try(remove_outliers(c(1, NA), na.rm = FALSE), silent = TRUE), "try-error"))
+stopifnot(inherits(try(remove_outliers(x, k = -1), silent = TRUE), "try-error"))
+stopifnot(inherits(try(remove_outliers_initial(c(10, NA, 999)), silent = TRUE), "try-error"))
+# boxplot.stats uses Tukey hinges, which can differ from type-7 quartiles.
+# Use a seven-value sample where the quartiles agree, rather than claiming universal equality.
+reference <- c(1, 2, 3, 4, 5, 6, 100)
+stopifnot(identical(remove_outliers(reference)$outliers, boxplot.stats(reference)$out))
+cat("All outlier-function assertions passed.\n")
+print(sessionInfo())
+sink()

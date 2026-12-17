@@ -1,0 +1,247 @@
+[
+    {
+        "Id": "474ba465b90501287633c9d18be010077c21432b9a7b1026bdce2ee8ee07ab18",
+        "Created": "2026-12-17T22:48:30.749387038Z",
+        "Path": "/init",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 6229,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-17T22:48:30.863176039Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:8ada7f3455fe481f033eea04a4eab77d9d0dcfd8881189466b12d06adc2d5f9a",
+        "ResolvConfPath": "/var/lib/docker/containers/474ba465b90501287633c9d18be010077c21432b9a7b1026bdce2ee8ee07ab18/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/474ba465b90501287633c9d18be010077c21432b9a7b1026bdce2ee8ee07ab18/hostname",
+        "HostsPath": "/var/lib/docker/containers/474ba465b90501287633c9d18be010077c21432b9a7b1026bdce2ee8ee07ab18/hosts",
+        "LogPath": "/var/lib/docker/containers/474ba465b90501287633c9d18be010077c21432b9a7b1026bdce2ee8ee07ab18/474ba465b90501287633c9d18be010077c21432b9a7b1026bdce2ee8ee07ab18-json.log",
+        "Name": "/bda400-rstudio",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/home/runner/work/TechnicalAnalysis/TechnicalAnalysis:/home/rstudio/BDA400"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "bridge",
+            "PortBindings": {
+                "8787/tcp": [
+                    {
+                        "HostIp": "127.0.0.1",
+                        "HostPort": "8787"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": [],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/asound",
+                "/proc/acpi",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/sys/firmware",
+                "/sys/devices/virtual/powercap"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "GraphDriver": {
+            "Data": {
+                "ID": "474ba465b90501287633c9d18be010077c21432b9a7b1026bdce2ee8ee07ab18",
+                "LowerDir": "/var/lib/docker/overlay2/0333f894c58012d592e263082032d29e4cb4dac616572030939d57f25002dc3f-init/diff:/var/lib/docker/overlay2/56f5320e6efdd4908c83522dac3627341dd60562dfbc5af5137ec25e29346f52/diff:/var/lib/docker/overlay2/87ce4b2670c5adcec4f8e8f255bacf2ba0b01226970337e6acbd2d2134f6f409/diff:/var/lib/docker/overlay2/d0d421b66d8a5316c24d399025c301e5c2783af6b258570e6a67802a98055bb3/diff:/var/lib/docker/overlay2/da93da98964483eabd2e148a9e770194a11a3e887cdb419329d6f9313372b68a/diff:/var/lib/docker/overlay2/a9d38afa45d18c5cc98f4abc2323b62291bd561ac69856158f8ba32273a0e78c/diff:/var/lib/docker/overlay2/3d06a69846dc8d86771bb80e3678005cff636c34bce59eca2a2cfcf156291016/diff:/var/lib/docker/overlay2/12ebe86246f7e41f635de4a714020f3b7cb7b93fbeabc67ca850f7578b987cf6/diff:/var/lib/docker/overlay2/564a8fc6cd048232a4479edc0a25e0004c8817d65cd9148ff384de76dd14e9dd/diff:/var/lib/docker/overlay2/3fb3e5da12718c03261d3a4942751935b570ab7f22890e31296e3ac391282ee2/diff:/var/lib/docker/overlay2/accce7f15ce765457932e5311ffd70486d8264cb23a08a84b83c2ac6ea55b0e7/diff:/var/lib/docker/overlay2/6031e33210203c2b0ce804e4431c584ba49548521313784ef9a7046d82cf221a/diff:/var/lib/docker/overlay2/e4fae124f4e9cbea2cc659c5f59635b7645562cc799c86656e4e43ffdff54e1e/diff:/var/lib/docker/overlay2/6b4d65312200b581ec920d06470992aa9cfd1245a08cdc241a4139e7ab6e6727/diff:/var/lib/docker/overlay2/7323465c8ebd79c625b4931b380ea3659b232f205adba793a2433fb48a57de3e/diff:/var/lib/docker/overlay2/0729140c286a5922190debd581ee06765d42e522ac9a8fd807056c310137761b/diff:/var/lib/docker/overlay2/fa4242bc5116ce9322a887af03be27dc948dc74dec8165030ca639720d0bd178/diff:/var/lib/docker/overlay2/e5f7a48b4aba8acc5c96562c45e0e591c13b9a8d0da725b8cd9a8763aeac1dac/diff:/var/lib/docker/overlay2/77187f92eaea30599965dc3bd4e9336d9ffd3b2f9fea3b3b2578f0d1effb6f93/diff:/var/lib/docker/overlay2/c25c679f76d22bd8537057a92ea8284afe1ecfee58b54795d50e2d5cc4a05f50/diff",
+                "MergedDir": "/var/lib/docker/overlay2/0333f894c58012d592e263082032d29e4cb4dac616572030939d57f25002dc3f/merged",
+                "UpperDir": "/var/lib/docker/overlay2/0333f894c58012d592e263082032d29e4cb4dac616572030939d57f25002dc3f/diff",
+                "WorkDir": "/var/lib/docker/overlay2/0333f894c58012d592e263082032d29e4cb4dac616572030939d57f25002dc3f/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/home/runner/work/TechnicalAnalysis/TechnicalAnalysis",
+                "Destination": "/home/rstudio/BDA400",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "474ba465b905",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "8787/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "DISABLE_AUTH=true",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "R_VERSION=4.6.2",
+                "R_HOME=/usr/local/lib/R",
+                "TZ=Etc/UTC",
+                "CRAN=https://p3m.dev/cran/__linux__/resolute/latest",
+                "LANG=en_US.UTF-8",
+                "S6_VERSION=v2.1.0.2",
+                "RSTUDIO_VERSION=2026.12.0+298",
+                "DEFAULT_USER=rstudio"
+            ],
+            "Cmd": [
+                "/init"
+            ],
+            "Image": "rocker/rstudio:latest",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": null,
+            "OnBuild": null,
+            "Labels": {
+                "org.opencontainers.image.authors": "Carl Boettiger <cboettig@ropensci.org>",
+                "org.opencontainers.image.base.name": "docker.io/library/ubuntu:resolute",
+                "org.opencontainers.image.created": "2026-11-23T15:48:40.751463+00:00",
+                "org.opencontainers.image.description": "RStudio Server with fixed version of R",
+                "org.opencontainers.image.licenses": "GPL-2.0-or-later",
+                "org.opencontainers.image.revision": "407cc064a80658950bedf96a0acdfa4e61edaf23",
+                "org.opencontainers.image.source": "https://github.com/rocker-org/rocker-versioned2",
+                "org.opencontainers.image.title": "rocker/rstudio",
+                "org.opencontainers.image.vendor": "Rocker Project",
+                "org.opencontainers.image.version": "R-4.6.2"
+            }
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "9a3310134d58a2843af84b34d2906d1425fa5eb2694ab95fa5e5c86871006891",
+            "SandboxKey": "/var/run/docker/netns/9a3310134d58",
+            "Ports": {
+                "8787/tcp": [
+                    {
+                        "HostIp": "127.0.0.1",
+                        "HostPort": "8787"
+                    }
+                ]
+            },
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "8cb4deda6e51f5f59254b880b92e88bdb5f170b03910debb125c19b14e2629b8",
+            "Gateway": "172.17.0.1",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "172.17.0.2",
+            "IPPrefixLen": 16,
+            "IPv6Gateway": "",
+            "MacAddress": "6e:a5:39:24:65:ee",
+            "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "MacAddress": "6e:a5:39:24:65:ee",
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "0e6c088f41b5f11557a3b37ed5698eececcbdce96a85b97f61e6d7ae66ee1e0a",
+                    "EndpointID": "8cb4deda6e51f5f59254b880b92e88bdb5f170b03910debb125c19b14e2629b8",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.2",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        }
+    }
+]
