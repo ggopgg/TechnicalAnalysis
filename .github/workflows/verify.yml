@@ -34,7 +34,9 @@ jobs:
             any::knitr
           cache-version: 1
       - name: Execute R tests, knit documentation and fetch historical data
-        run: Rscript ci/verify_all.R 2>&1 | tee ci_outputs/R_console.log
+        run: |
+          mkdir -p ci_outputs
+          Rscript ci/verify_all.R 2>&1 | tee ci_outputs/R_console.log
       - name: Start Shiny and an isolated local RStudio instance
         run: |
           Rscript -e 'shiny::runApp("Assignment_6", host="127.0.0.1", port=3838, launch.browser=FALSE)' > ci_outputs/shiny_server.log 2>&1 &
