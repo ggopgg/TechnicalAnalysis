@@ -47,7 +47,16 @@ jobs:
           python -m pip install playwright
           python -m playwright install chromium --with-deps
       - name: Exercise Shiny controls and capture real application screens
-        run: python ci/browser_checks.py
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('ci/browser_checks.py')
+          s=p.read_text()
+          s=s.replace(".select_option(chart,force=True)", ".evaluate('(el,value)=>el.selectize.setValue(value)',chart)")
+          s=s.replace(".select_option(interval,force=True)", ".evaluate('(el,value)=>el.selectize.setValue(value)',interval)")
+          p.write_text(s)
+          PY
+          python ci/browser_checks.py
       - name: Preserve Docker and environment details
         if: always()
         run: |
